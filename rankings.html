@@ -11,19 +11,19 @@
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #101827;
-      color: #f3f6fc;
+      background: #191710;
+      color: #faf9f5;
     }
 
     header {
       text-align: center;
       padding: 30px 16px;
-      background: #172b49;
-      border-bottom: 2px solid #4aa8ff;
+      background: #2b281d;
+      border-bottom: 2px solid #ffdb4a;
     }
 
     header h1 { margin: 0 0 8px; }
-    header p { margin: 0; color: #c3d5ed; }
+    header p { margin: 0; color: #e5e0cb; }
 
     main {
       max-width: 900px;
@@ -42,8 +42,8 @@
       padding: 12px 16px;
       border: 0;
       border-radius: 8px;
-      background: #2686e8;
-      color: white;
+      background: #ffcf0f;
+      color: #111;
       font-size: 16px;
       cursor: pointer;
     }
@@ -51,7 +51,7 @@
     button:disabled { opacity: .6; }
 
     #status {
-      color: #c3d5ed;
+      color: #e5e0cb;
       line-height: 1.5;
     }
 
@@ -65,9 +65,9 @@
       align-items: center;
       gap: 14px;
       padding: 16px;
-      background: #1b2739;
-      border: 1px solid #344660;
-      border-left: 5px solid var(--army-color, #4aa8ff);
+      background: #262319;
+      border: 1px solid #433e2c;
+      border-left: 5px solid var(--army-color, #ffdb4a);
       border-radius: 10px;
     }
 
@@ -76,7 +76,7 @@
       font-size: 24px;
       font-weight: bold;
       text-align: center;
-      color: #9dcaff;
+      color: #ebe0b1;
     }
 
     .details { min-width: 0; flex: 1; }
@@ -94,23 +94,23 @@
 
     .leaders {
       margin: 6px 0 0;
-      color: #c3d5ed;
+      color: #e5e0cb;
       overflow-wrap: anywhere;
     }
 
     .discord-link {
       display: inline-block;
       margin-top: 8px;
-      color: #9dcaff;
+      color: #ebe0b1;
     }
 
     footer {
       padding: 24px;
       text-align: center;
-      color: #9eacc0;
+      color: #beb8a0;
     }
 
-    footer a { color: #9dcaff; }
+    footer a { color: #ebe0b1; }
 
     @media (max-width: 420px) {
       .army { padding: 12px; gap: 10px; }
@@ -151,7 +151,7 @@
     function safeColor(color) {
       return /^#[0-9a-fA-F]{6}$/.test(color)
         ? color
-        : "#4aa8ff";
+        : "#ffdb4a";
     }
 
     function makeElement(tag, className, text) {
@@ -182,7 +182,7 @@
           .map(army => ({
             name: String(army.name || "Unnamed army"),
             points: Number(army.points) || 0,
-            hex: String(army.hex || "#4aa8ff"),
+            hex: String(army.hex || "#ffdb4a"),
             leaders: String(army.leaders || ""),
             link: String(army.link || "")
           }))
