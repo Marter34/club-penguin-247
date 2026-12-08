@@ -3,530 +3,249 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#312d20">
-  <meta name="description" content="The official Club Penguin Wargrounds community website.">
-  <title>Club Penguin Wargrounds | Official Website</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CP Wargrounds — Army Directory</title>
   <style>
-    :root {
-      --navy: #2a271c;
-      --blue: #a67c00;
-      --ice: #fbf8ed;
-      --white: #ffffff;
-      --gold: #ffda79;
-      --text: #302d20;
-    }
-
     * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      background: #fcfaf3;
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    a { color: inherit; }
-
-    .announcement {
-      padding: 10px 16px;
-      text-align: center;
-      background: #ffe9a8;
-      color: #4e3a0b;
-      font-size: 13px;
-      font-weight: bold;
+      font-family: Arial, sans-serif;
+      background: #191710;
+      color: #faf9f5;
     }
 
     header {
-      background: var(--navy);
-      color: white;
-      border-bottom: 4px solid #ffe26e;
-    }
-
-    .nav {
-      max-width: 1150px;
-      margin: auto;
-      padding: 18px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    .brand {
-      text-decoration: none;
-      font-size: 21px;
-      font-weight: 900;
-    }
-
-    .brand span { color: var(--gold); }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: #fbf8ed;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .nav-links a:hover { color: var(--gold); }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
       text-align: center;
-      padding: 80px 22px;
-      color: white;
-      background:
-        radial-gradient(ellipse at 50% 110%, rgba(255,212,0,.35) 0%, transparent 40%),
-        linear-gradient(155deg, #0a0a0a 0%, #3a3000 55%, #8a6d00 100%);
+      padding: 30px 16px;
+      background: #2b281d;
+      border-bottom: 2px solid #ffdb4a;
     }
 
-    .snow {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: .8;
-      background-image:
-        radial-gradient(circle, white 2px, transparent 3px),
-        radial-gradient(circle, white 1px, transparent 2px);
-      background-size: 83px 83px, 47px 47px;
-      background-position: 0 0, 21px 30px;
-    }
+    header h1 { margin: 0 0 8px; }
+    header p { color: #e5e0cb; margin: 0; }
 
-    .hero-content {
-      position: relative;
-      max-width: 780px;
+    main {
+      max-width: 1000px;
       margin: auto;
+      padding: 20px 14px;
     }
 
-    .eyebrow {
-      display: inline-block;
-      background: rgba(255,255,255,.16);
-      border: 1px solid rgba(255,255,255,.45);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    h1 {
-      font-size: clamp(37px, 8vw, 68px);
-      line-height: 1.04;
-      margin: 23px 0 16px;
-    }
-
-    .hero p {
-      max-width: 590px;
-      margin: 0 auto;
-      line-height: 1.8;
-      color: #faf7ec;
-      font-size: 17px;
-    }
-
-    .buttons {
+    .toolbar {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 30px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .button {
-      display: inline-block;
-      padding: 13px 20px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: bold;
+    input, button {
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
     }
 
-    .button-primary {
-      background: var(--gold);
-      color: #363224;
-    }
-
-    .button-secondary {
-      background: rgba(255,255,255,.13);
+    input {
+      flex: 1;
+      min-width: 180px;
+      background: #262319;
+      border: 1px solid #6c6342;
       color: white;
-      border: 1px solid rgba(255,255,255,.65);
     }
 
-    .penguin {
-      font-size: 68px;
-      margin-top: 25px;
+    button {
+      background: #ffcf0f;
+      border: none;
+      color: #111;
+      cursor: pointer;
     }
-</style>
+
+    button:disabled { opacity: .6; }
+
+    #status { color: #e5e0cb; line-height: 1.5; }
+
+    #army-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .army {
+      background: #262319;
+      border: 1px solid #433e2c;
+      border-top: 5px solid var(--army-color, #ffdb4a);
+      border-radius: 10px;
+      padding: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .army h2 { margin: 0 0 12px; font-size: 21px; }
+
+    .points {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 8px 0;
+    }
+
+    .detail {
+      color: #e5e0cb;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .army a { color: #ebe0b1; }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #beb8a0;
+    }
+
+    footer a { color: #ebe0b1; }
+  </style>
 </head>
 <body>
-  <div class="announcement">
-    WELCOME TO CLUB PENGUIN WARGROUNDS — THE COMMUNITY HUB
-  </div>
-
   <header>
-    <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="index.html">
-        CLUB PENGUIN <span>WARGROUNDS</span>
-      </a>
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="map.html">World Map</a>
-        <a href="armies.html">Armies</a>
-        <a href="rankings.html">Rankings</a>
-        <a href="events.html">Events</a>
-        <a href="news.html">News</a>
-        <a href="rules.html">Rules</a>
-        <a href="staff.html">Staff</a>
-      </div>
-    </nav>
+    <h1>CP Wargrounds Army Directory</h1>
+    <p>All registered armies, connected to the live bot database.</p>
   </header>
-  
+
   <main>
-    <section class="hero" id="home">
-      <div class="snow"></div>
-      <div class="hero-content">
-        <span class="eyebrow">
-          YOUR COMMUNITY. YOUR BATTLES. YOUR WORLD.
-        </span>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search armies or leaders...">
+      <button id="refresh" type="button">Refresh Armies</button>
+    </div>
 
-        <h1>Welcome to<br>Club Penguin Wargrounds</h1>
-
-        <p>
-          Discover the armies, explore the world map, follow
-          the rankings, and stay up to date with battles and
-          community announcements — all in one place.
-        </p>
-
-        <div class="buttons">
-          <a class="button button-primary" href="map.html">
-            Explore the World Map
-          </a>
-          <a class="button button-secondary" href="rankings.html">
-            View Army Rankings
-          </a>
-        </div>
-
-        <div class="penguin" aria-hidden="true">🐧</div>
-      </div>
-    </section>
-
-    <section class="stats">
-      <div class="stat">
-        <strong>25</strong>
-        <span>MAP SERVERS</span>
-      </div>
-      <div class="stat">
-        <strong>1,000</strong>
-        <span>STARTING ARMY POINTS</span>
-      </div>
-      <div class="stat">
-        <strong>24/7</strong>
-        <span>COMMUNITY HUB</span>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <h2>Everything in One Place</h2>
-        <p>
-          Your central hub for the Club Penguin Wargrounds community.
-        </p>
-      </div>
-
-      <div class="cards">
-        <article class="card">
-          <div class="card-icon">🗺️</div>
-          <h3>The World Map</h3>
-          <p>
-            Explore all 25 map servers and discover which armies
-            control each territory.
-          </p>
-          <a class="tag" href="map.html">EXPLORE THE MAP →</a>
-        </article>
-
-        <article class="card">
-          <div class="card-icon">🏆</div>
-          <h3>Army Rankings</h3>
-          <p>
-            Follow army points, battle records, tournament
-            results, and monthly champions.
-          </p>
-          <a class="tag" href="rankings.html">VIEW RANKINGS →</a>
-        </article>
-
-        <article class="card">
-          <div class="card-icon">⚔️</div>
-          <h3>Battles & Events</h3>
-          <p>
-            Keep up with approved invasions, scheduled battles,
-            tournaments, and official results.
-          </p>
-          <a class="tag" href="events.html">VIEW EVENTS →</a>
-        </article>
-        
-        <article class="card">
-          <div class="card-icon">📢</div>
-          <h3>Official News</h3>
-          <p>
-            Read community announcements, leadership updates,
-            competition news, and important notices.
-          </p>
-          <a class="tag" href="news.html">READ THE NEWS →</a>
-        </article>
-
-        <article class="card">
-          <div class="card-icon">📜</div>
-          <h3>Rules & Guidelines</h3>
-          <p>
-            Learn the rules for map ownership, battles,
-            invasions, fair play, and community conduct.
-          </p>
-          <a class="tag" href="rules.html">READ THE RULES →</a>
-        </article>
-
-        <article class="card">
-          <div class="card-icon">🛡️</div>
-          <h3>Staff Portal</h3>
-          <p>
-            Authorized staff will eventually manage armies,
-            territory, scores, events, and announcements here.
-          </p>
-          <a class="tag" href="staff.html">STAFF ACCESS →</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="map-banner">
-        <div>
-          <h2>Twenty-five servers. One world.</h2>
-          <p>
-            From Frosty Falls to Polar Point, the CP Wargrounds world
-            map is the home of territory, competition, and
-            strategic battles.
-          </p>
-          <div class="buttons" style="justify-content:flex-start">
-            <a class="button button-primary" href="map.html">
-              Open the World Map
-            </a>
-          </div>
-        </div>
-        <div class="map-symbol" aria-hidden="true">❄️</div>
-      </div>
-    </section>
-    
-    <section class="community">
-      <h2>Be Part of the Community</h2>
-      <p>
-        Club Penguin Wargrounds brings together armies, leaders,
-        competitors, and community members. Check the official
-        news and events to stay informed.
-      </p>
-      <div class="buttons">
-        <a class="button button-primary" href="news.html">
-          Latest Announcements
-        </a>
-        <a class="button button-secondary"
-           style="background:#fff;color:#302d20;border-color:#e4ddc2"
-           href="rules.html">
-          Community Rules
-        </a>
-      </div>
-    </section>
+    <p id="status" role="status">Connecting to the bot...</p>
+    <section id="army-list" aria-label="Registered armies"></section>
   </main>
 
   <footer>
-    <strong>Club Penguin Wargrounds</strong><br>
-    A community for armies, battles, and friendly competition.<br>
-    <a href="rules.html">Rules</a> ·
-    <a href="news.html">News</a> ·
-    <a href="staff.html">Staff Portal</a>
-    <p>
-      Community-run fan project. Not affiliated with Disney
-      or the original Club Penguin.
-    </p>
+    Club Penguin Wargrounds<br>
+    <a href="index.html">Home</a> ·
+    <a href="map.html">World Map</a> ·
+    <a href="rankings.html">Top 10 Rankings</a>
   </footer>
 
-  <style>
-    .stats {
-      max-width: 920px;
-      margin: -24px auto 0;
-      padding: 0 16px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      position: relative;
+  <script src="script.js"></script>
+  <script>
+    const API_URL = API_BASE + "/api/armies";
+
+    const list = document.getElementById("army-list");
+    const statusText = document.getElementById("status");
+    const search = document.getElementById("search");
+    const refresh = document.getElementById("refresh");
+
+    let armies = [];
+
+    function validColor(color) {
+      return /^#[0-9a-f]{6}$/i.test(color) ? color : "#ffdb4a";
     }
 
-    .stat {
-      background: white;
-      border: 1px solid #f2eedc;
-      border-radius: 15px;
-      padding: 22px 12px;
-      text-align: center;
-      box-shadow: 0 8px 25px rgba(63,58,42,.08);
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      node.className = className;
+      node.textContent = text;
+      return node;
     }
 
-    .stat strong {
-      display: block;
-      font-size: 27px;
-      color: var(--blue);
+    function renderArmies() {
+      const query = search.value.trim().toLowerCase();
+
+      const filtered = armies.filter(army =>
+        army.name.toLowerCase().includes(query) ||
+        army.leaders.toLowerCase().includes(query)
+      );
+
+      list.replaceChildren();
+
+      if (filtered.length === 0) {
+        statusText.textContent = armies.length
+          ? "No armies match your search."
+          : "No armies are registered yet.";
+        return;
+      }
+
+      for (const army of filtered) {
+        const card = document.createElement("article");
+        card.className = "army";
+        card.style.setProperty("--army-color", validColor(army.hex));
+
+        card.append(element("h2", "", army.name));
+        card.append(element(
+          "p", "points", army.points.toLocaleString() + " points"
+        ));
+        card.append(element(
+          "p", "detail", "Leaders: " + (army.leaders || "Not listed")
+        ));
+        card.append(element(
+          "p", "detail",
+          "Owned land: " + (army.land.length ? army.land.join(", ") : "None")
+        ));
+
+        if (/^https?:\/\//i.test(army.link)) {
+          try {
+            const url = new URL(army.link);
+            if (url.protocol === "https:" || url.protocol === "http:") {
+              const link = element("a", "", "Visit Army Server");
+              link.href = url.href;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              card.append(link);
+            }
+          } catch (_) {}
+        }
+
+        list.append(card);
+      }
+
+      statusText.textContent =
+        `Showing ${filtered.length} of ${armies.length} registered armies.`;
     }
 
-    .stat span {
-      display: block;
-      font-size: 12px;
-      color: #857d5d;
-      margin-top: 7px;
+    async function loadArmies() {
+      refresh.disabled = true;
+      statusText.textContent = "Loading registered armies...";
+
+      try {
+        const response = await fetch(API_URL, { cache: "no-store" });
+
+        if (!response.ok) {
+          throw new Error("API returned HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!data.success || !Array.isArray(data.armies)) {
+          throw new Error("The API returned an unexpected response.");
+        }
+
+        armies = data.armies.map(item => ({
+          name: String(item.name || "Unnamed army"),
+          points: Number(item.points) || 0,
+          hex: String(item.hex || "#ffdb4a"),
+          link: String(item.link || ""),
+          leaders: String(item.leaders || ""),
+          land: Array.isArray(item.land) ? item.land.map(String) : []
+        }));
+
+        renderArmies();
+      } catch (error) {
+        console.error("Army directory error:", error);
+        list.replaceChildren();
+        statusText.textContent =
+          "Couldn't load armies. Check whether the bot is online and the armies API is working.";
+      } finally {
+        refresh.disabled = false;
+      }
     }
 
-    .section {
-      max-width: 1120px;
-      margin: auto;
-      padding: 65px 22px;
-    }
+    search.addEventListener("input", renderArmies);
+    refresh.addEventListener("click", loadArmies);
 
-    .section-heading {
-      text-align: center;
-      margin-bottom: 30px;
-    }
+    loadArmies();
 
-    .section-heading h2 {
-      color: var(--navy);
-      font-size: clamp(26px, 5vw, 37px);
-      margin: 0 0 10px;
-    }
-
-    .section-heading p {
-      margin: 0;
-      color: #8e8666;
-      line-height: 1.7;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: white;
-      border: 1px solid #f1eddd;
-      border-radius: 16px;
-      padding: 25px;
-      box-shadow: 0 6px 22px rgba(58,54,39,.05);
-    }
-
-    .card-icon {
-      font-size: 32px;
-      margin-bottom: 13px;
-    }
-
-    .card h3 {
-      color: var(--navy);
-      margin: 0 0 10px;
-      font-size: 19px;
-    }
-
-    .card p {
-      color: #888164;
-      font-size: 14px;
-      line-height: 1.75;
-    }
-
-    .tag {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 6px 9px;
-      background: var(--ice);
-      color: #b28e00;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .map-banner {
-      background: linear-gradient(120deg, #312d20, #cca300);
-      color: white;
-      border-radius: 20px;
-      padding: 35px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    .map-banner h2 {
-      font-size: 28px;
-      margin: 0 0 10px;
-    }
-
-    .map-banner p {
-      max-width: 580px;
-      color: #f8f4e3;
-      line-height: 1.7;
-    }
-
-    .map-symbol {
-      font-size: 62px;
-    }
-
-    .community {
-      text-align: center;
-      background: #f9f5e5;
-      padding: 55px 22px;
-    }
-
-    .community h2 {
-      color: var(--navy);
-      font-size: 30px;
-    }
-
-    .community p {
-      max-width: 600px;
-      margin: auto;
-      color: #837a55;
-      line-height: 1.7;
-    }
-
-    footer {
-      background: #1f1d14;
-      color: #f1eddd;
-      text-align: center;
-      padding: 27px 18px;
-      font-size: 12px;
-      line-height: 1.9;
-    }
-
-    footer a {
-      color: #ede3b9;
-      text-decoration: none;
-    }
-
-    @media (max-width: 760px) {
-      .nav { justify-content: center; }
-      .nav-links { justify-content: center; }
-      .cards { grid-template-columns: 1fr; }
-      .stats { gap: 8px; }
-      .stat strong { font-size: 22px; }
-      .stat span { font-size: 11px; }
-      .hero { padding-top: 65px; }
-      .map-banner { padding: 26px; }
-    }
-  </style>
-<script src="script.js"></script>
+    // Refresh automatically every 60 seconds.
+    setInterval(loadArmies, 60000);
+  </script>
 </body>
-  </html>
+</html>
