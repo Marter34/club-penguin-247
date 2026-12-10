@@ -730,7 +730,8 @@
     // CONFIGURATION
     // -------------------------------------------------------
 
-    const API_URL = API_BASE + "/api/map";
+const API_URL =
+  (typeof API_BASE !== "undefined" ? API_BASE : "") + "/api/map";
 
     // The map endpoint is expected to return:
     //
