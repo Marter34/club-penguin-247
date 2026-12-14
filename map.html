@@ -509,6 +509,31 @@
       color: #ffb0b0;
     }
 
+    .diplomacy {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .diplomacy .state-card h4 {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .diplomacy .war-card {
+      border-left: 4px solid var(--red);
+    }
+
+    .diplomacy .treaty-card {
+      border-left: 4px solid var(--green);
+    }
+
+    @media (max-width: 620px) {
+      .diplomacy {
+        grid-template-columns: 1fr;
+      }
+    }
+
     footer {
       padding: 25px 16px;
       text-align: center;
@@ -714,6 +739,24 @@
         </div>
       </aside>
     </div>
+
+    <section class="panel section-space" aria-labelledby="diplomacyTitle">
+      <h2 id="diplomacyTitle">Wars &amp; Treaties</h2>
+      <div class="diplomacy">
+        <div>
+          <h3>Active wars</h3>
+          <div id="warList" class="state-list">
+            <div class="empty">Loading wars...</div>
+          </div>
+        </div>
+        <div>
+          <h3>Treaties</h3>
+          <div id="treatyList" class="state-list">
+            <div class="empty">Loading treaties...</div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -740,9 +783,8 @@ const API_URL =
     //   "states": [
     //     {
     //       "name": "Polar Peak",
-    //       "lands": [
+    //       "pieces": [
     //         {
-    //           "id": "polar-peak-1",
     //           "name": "Snowcap",
     //           "owner": "Freeland"
     //         }
@@ -821,6 +863,9 @@ const API_URL =
     const $ = id => document.getElementById(id);
 
     let states = [];
+    // null means the bot has not supplied this information.
+    let wars = null;
+    let treaties = null;
     let selectedLandId = null;
     let selectedStateName = null;
     let usingDemoData = false;
@@ -866,11 +911,9 @@ const API_URL =
             state.name ?? state.state ?? "Unnamed state"
           );
 
-          const rawLands = Array.isArray(state.lands)
-            ? state.lands
-            : Array.isArray(state.territories)
-              ? state.territories
-              : [];
+          // The bot sends "pieces"; "lands" is used by the sample data.
+          const rawLands =
+            state.lands ?? state.pieces ?? state.territories ?? [];
 
           return {
             id: String(state.id ?? state._id ?? name),
@@ -1339,6 +1382,60 @@ const API_URL =
     }
 
     // -------------------------------------------------------
+    // RENDER WARS AND TREATIES
+    // -------------------------------------------------------
+
+    function renderDiplomacyList(id, items, kind, emptyText) {
+      const root = $(id);
+      root.replaceChildren();
+
+      if (!items || !items.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = items
+          ? emptyText
+          : "Not available from the bot right now.";
+        root.append(empty);
+        return;
+      }
+
+      for (const item of items) {
+        const card = document.createElement("article");
+        card.className = "state-card " + kind + "-card";
+
+        const title = document.createElement("h4");
+        title.textContent = item.armyOne +
+          (kind === "war" ? " vs " : " and ") + item.armyTwo;
+        card.append(title);
+
+        if (item.terms) {
+          const terms = document.createElement("p");
+          terms.textContent = item.terms;
+          card.append(terms);
+        }
+
+        const since = new Date(item.createdAt);
+
+        if (!Number.isNaN(since.getTime())) {
+          const date = document.createElement("p");
+          date.textContent = "Since " + since.toLocaleDateString();
+          card.append(date);
+        }
+
+        root.append(card);
+      }
+    }
+
+    function renderDiplomacy() {
+      renderDiplomacyList(
+        "warList", wars, "war", "No wars right now."
+      );
+      renderDiplomacyList(
+        "treatyList", treaties, "treaty", "No treaties right now."
+      );
+    }
+
+    // -------------------------------------------------------
     // CONNECTION STATUS
     // -------------------------------------------------------
 
@@ -1355,6 +1452,7 @@ const API_URL =
       renderMap();
       renderDirectory();
       renderDetails();
+      renderDiplomacy();
     }
 
     // -------------------------------------------------------
@@ -1409,6 +1507,8 @@ const API_URL =
         }
 
         states = normalized;
+        wars = Array.isArray(data.wars) ? data.wars : null;
+        treaties = Array.isArray(data.treaties) ? data.treaties : null;
         usingDemoData = false;
         lastLoadedAt = new Date();
 
