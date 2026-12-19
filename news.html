@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CP Wargrounds | News</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #16140e;
+      color: #fcfaf1;
+    }
+
+    header {
+      background: #29271c;
+      padding: 22px 15px;
+      text-align: center;
+      border-bottom: 2px solid #ffda48;
+    }
+
+    nav a {
+      display: inline-block;
+      margin: 6px;
+      color: #f1e9c7;
+      text-decoration: none;
+    }
+
+    nav a:hover { color: white; }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 25px 16px;
+    }
+
+    .intro, .article {
+      background: #242218;
+      border: 1px solid #997a00;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .article h3 {
+      margin-top: 0;
+      color: #ffe375;
+    }
+
+    .meta {
+      color: #d9d0ac;
+      font-size: 14px;
+    }
+
+    .label {
+      display: inline-block;
+      background: #363224;
+      border: 1px solid #ffda48;
+      border-radius: 20px;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #d9d0ac;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CP Wargrounds Newsroom</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="map.html">World Map</a>
+      <a href="armies.html">Armies</a>
+      <a href="rankings.html">Rankings</a>
+      <a href="events.html">Events</a>
+      <a href="news.html">News</a>
+      <a href="rules.html">Rules</a>
+      <a href="staff.html">Staff</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Latest News</h2>
+      <p>
+        Official announcements, community updates, battle reports,
+        and other news from Club Penguin Wargrounds.
+      </p>
+      <p class="meta">
+        Sample articles are shown until live news loads. Official news is connected
+        to the Discord bot.
+      </p>
+    </section>
+
+    <section id="articles" aria-live="polite"></section>
+  </main>
+
+  <footer>Club Penguin Wargrounds · Official Newsroom</footer>
+
+  <script>
+    // Sample articles shown only until the bot API responds (or if it is down).
+    const sampleArticles = [
+      {
+        title: "Welcome to the CP Wargrounds Newsroom",
+        author: "CP Wargrounds Staff",
+        date: "Example article",
+        category: "Announcement",
+        body: "Welcome to the official newsroom. Check here for community announcements, verified battle reports, and important updates."
+      },
+      {
+        title: "World Map Updates",
+        author: "CP Wargrounds Staff",
+        date: "Example article",
+        category: "World Map",
+        body: "The world map lists the servers used by our community. Official ownership updates will be displayed once the website is connected to the bot."
+      }
+    ];
+
+    const container = document.getElementById("articles");
+    const status = document.querySelector(".intro .meta");
+
+    // Accepts a plain array, or an object holding the array under a common name.
+    function extractList(data) {
+      if (Array.isArray(data)) return data;
+      if (data && typeof data === "object") {
+        const keys = ["news", "articles", "posts", "items", "data", "results"];
+        for (const key of keys) {
+          if (Array.isArray(data[key])) return data[key];
+        }
+      }
+      return [];
+    }
+
+    // Accepts several common field names so the bot's format does not have to match exactly.
+    function pick(item, names, fallback) {
+      for (const name of names) {
+        if (item[name] !== undefined && item[name] !== null && item[name] !== "") {
+          return item[name];
+        }
+      }
+      return fallback;
+    }
+
+    function formatDate(value) {
+      if (!value) return "";
+      const d = new Date(typeof value === "number" && value < 1e12 ? value * 1000 : value);
+      return isNaN(d.getTime())
+        ? String(value)
+        : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    }
+
+    function normalize(item) {
+      const rawDate = pick(item, ["date", "created_at", "createdAt", "timestamp", "published", "posted_at"], "");
+      return {
+        title: String(pick(item, ["title", "headline", "name", "subject"], "Untitled")),
+        author: String(pick(item, ["author", "by", "posted_by", "postedBy", "username", "user"], "CP Wargrounds Staff")),
+        category: String(pick(item, ["category", "type", "tag", "label"], "News")),
+        body: String(pick(item, ["body", "content", "text", "description", "message", "summary"], "")),
+        rawDate: rawDate,
+        date: formatDate(rawDate)
+      };
+    }
+
+    function render(articles) {
+      container.textContent = "";
+
+      if (articles.length === 0) {
+        container.textContent = "No news articles have been published yet.";
+        return;
+      }
+
+      articles.forEach(article => {
+        const card = document.createElement("article");
+        card.className = "article";
+
+        const title = document.createElement("h3");
+        title.textContent = article.title;
+
+        const category = document.createElement("span");
+        category.className = "label";
+        category.textContent = article.category;
+
+        const meta = document.createElement("p");
+        meta.className = "meta";
+        meta.textContent = "By " + article.author + (article.date ? " · " + article.date : "");
+
+        const body = document.createElement("p");
+        body.textContent = article.body;
+
+        card.append(title, category, meta, body);
+        container.appendChild(card);
+      });
+    }
+
+    // Show samples first so the page is never empty.
+    render(sampleArticles);
+
+    // When the bot API responds, replace the samples with live news (newest first).
+    window.addEventListener("cpw:news", event => {
+      const articles = extractList(event.detail).map(normalize);
+
+      articles.sort((a, b) => {
+        const ta = new Date(a.rawDate).getTime();
+        const tb = new Date(b.rawDate).getTime();
+        return (isNaN(tb) ? 0 : tb) - (isNaN(ta) ? 0 : ta);
+      });
+
+      render(articles);
+
+      if (status) {
+        status.textContent = "Live news from the Wargrounds bot. Updates automatically every minute.";
+      }
+    });
+  </script>
+<script src="script.js"></script>
+</body>
+</html>
