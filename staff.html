@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff | Club Penguin Wargrounds</title>
+<style>
+  :root {
+    --bg: #000000;
+    --card: #0d0d0d;
+    --border: #2a2a2a;
+    --text: #f5f5f5;
+    --muted: #a8a8a8;
+    --accent: #fbbf0d;
+    --accent-2: #fbbf0d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    text-align: center;
+    padding: 56px 20px 24px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 2rem; }
+  header p { margin: 0 auto; max-width: 560px; color: var(--muted); }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 20px 64px;
+    display: grid;
+    gap: 20px;
+  }
+  .card {
+    display: flex;
+    gap: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    border-left: 4px solid var(--accent);
+  }
+  .avatar {
+    flex: 0 0 96px;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #1a1a1a;
+    border: 3px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .info h2 { margin: 0; font-size: 1.25rem; }
+  .username { color: var(--muted); font-size: 0.9rem; }
+  .role {
+    display: inline-block;
+    margin: 8px 0 10px;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #000000;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .info p { margin: 0 0 8px; }
+  .fun { color: var(--muted); font-size: 0.95rem; }
+  .fun strong { color: var(--accent-2); }
+  header h1 { color: var(--accent); }
+  .hiring {
+    border: 2px dashed var(--accent);
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hiring h2 { margin: 0 0 6px; }
+  .hiring p { margin: 0; color: var(--muted); }
+  footer {
+    text-align: center;
+    padding: 0 20px 40px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 520px) {
+    .card { flex-direction: column; align-items: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Meet the Staff</h1>
+  <p>The people who run Club Penguin Wargrounds.</p>
+</header>
+
+<main>
+
+  <!-- Karter -->
+  <section class="card">
+    <img class="avatar" src="images/karter.png" alt="Karter's avatar"
+         onerror="this.outerHTML='<div class=&quot;avatar&quot;>K</div>'">
+    <div class="info">
+      <h2>Karter <span class="username">(Kmart)</span></h2>
+      <span class="role">Chief Executive Producer</span>
+      <p>I love Beyblades, Roblox, and Club Penguin, of course. I also love science and history, and I love country rock music.</p>
+      <p>I love working here because Club Penguin was the most fun thing I ever did until it shut down, and I want to go back to the good old days.</p>
+      <p class="fun"><strong>Fun fact:</strong> I love my friend Liam and my husband. I'm gay.</p>
+    </div>
+  </section>
+
+  <!-- Niamh -->
+  <section class="card">
+    <img class="avatar" src="images/niamh.png" alt="Niamh's avatar"
+         onerror="this.outerHTML='<div class=&quot;avatar&quot;>N</div>'">
+    <div class="info">
+      <h2>Niamh <span class="username">(niamhthemusiclover)</span></h2>
+      <span class="role">Assistant Chief Executive Producer</span>
+      <p>I like darts and play for two teams. I'm passionate about politics, and about my friends and my partner.</p>
+      <p>Working here is fun, and I've learned a lot from managing roles.</p>
+      <p class="fun"><strong>Fun fact:</strong> I'm autistic.</p>
+    </div>
+  </section>
+
+  <!-- Hiring -->
+  <section class="card hiring">
+    <h2>Moderators wanted</h2>
+    <p>We're growing and looking for active, fair, and friendly moderators. Join our Discord and let us know you're interested.</p>
+  </section>
+
+</main>
+
+<footer>
+  Want to join the team? Come say hi in our Discord server.
+</footer>
+
+</body>
+</html>
